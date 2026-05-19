@@ -1,0 +1,13 @@
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "uk-finance-compare"
+resolve_s3 = true
+s3_prefix = "uk-finance-compare"
+region = "eu-west-2"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "GeminiApiKey=\"\" ExchangeApiKey=\"\""
+
+[default.local_start_api.parameters]
+warm_containers = "EAGER"

@@ -1,0 +1,9 @@
+{
+  "httpMethod": "GET",
+  "path": "/products/mortgages",
+  "pathParameters": {
+    "category": "mortgages"
+  },
+  "queryStringParameters": null,
+  "body": null
+}

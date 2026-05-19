@@ -1,0 +1,7 @@
+{
+  "httpMethod": "POST",
+  "path": "/compare",
+  "pathParameters": null,
+  "queryStringParameters": null,
+  "body": "{\"category\":\"mortgages\",\"amount\":200000,\"ltv\":75,\"termYears\":5,\"preference\":\"Looking to remortgage, prefer payment certainty\"}"
+}

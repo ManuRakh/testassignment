@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+backend/dist/
+.venv/
+__pycache__/
+*.py[cod]
+.Python
+
+# Build
+frontend/dist/
+.aws-sam/
+samconfig.toml.bak
+
+# Env & secrets
+.env
+.env.local
+env.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Logs
+*.log

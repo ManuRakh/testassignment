@@ -1,0 +1,10 @@
+{
+  "httpMethod": "GET",
+  "path": "/recommendations",
+  "pathParameters": null,
+  "queryStringParameters": {
+    "criteria": "Should I go for a fixed or variable rate mortgage right now?",
+    "category": "mortgages"
+  },
+  "body": null
+}
