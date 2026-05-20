@@ -1,0 +1,34 @@
+---
+description: NestJS backend conventions for UK Finance API
+globs: backend/**/*.ts
+alwaysApply: false
+---
+
+# NestJS Backend
+
+## Module pattern
+
+- Feature: `products/`, `compare/`, `recommendations/` — each has `*.module.ts`, controller, service, DTOs
+- Integrations: `integrations/boe|exchange|gemini/` — export service from module; **import module** in consumers
+- Cross-cutting: `common/` (filters, interceptors), global `CacheModule`
+
+## DTOs & validation
+
+- Use `class-validator` on DTOs; global `ValidationPipe` with `whitelist: true`
+- Controllers stay thin; HTTP/retry/normalization in services
+
+## External APIs
+
+- BoE: CSV from `fromshowcolumns.asp`; 3 retries; 6h cache key `boe:products:{category}`
+- Exchange: `api.exchangerate.host`; 1h cache; fallback rates if down
+- Gemini: pass **live market JSON** in prompt; `fallback-rules` when no `GEMINI_API_KEY`
+
+## Lambda vs local
+
+- Local entry: `main.ts`
+- AWS entry: `lambda.ts` → same `AppModule`
+- Do not add Python handlers; assignment expects Node.js
+
+## Tests
+
+- Add `*.spec.ts` next to services; mock `BoeService`, `ExchangeService`, `GeminiService` in feature tests

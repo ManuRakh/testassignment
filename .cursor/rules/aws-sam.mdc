@@ -1,0 +1,24 @@
+---
+description: AWS SAM and serverless deploy for this project
+globs: template.yaml,samconfig.toml,env.json.example,scripts/**
+alwaysApply: false
+---
+
+# AWS SAM
+
+## Resources in template.yaml
+
+- `ApiFunction` — Handler `dist/lambda.handler`, CodeUri `backend/`
+- `CacheTable` — DynamoDB, pk string, TTL on `ttl`
+- `FrontendBucket` + `FrontendDistribution` — static React build
+
+## Deploy order
+
+1. `cd backend && npm ci && npm run build`
+2. `sam build && sam deploy --guided` (parameter `GeminiApiKey`)
+3. `./scripts/deploy-frontend.sh <stack-name>` with `VITE_API_URL` = ApiUrl output
+
+## Do not
+
+- Split into multiple Lambdas unless user explicitly asks
+- Commit `env.json` with secrets

@@ -1,0 +1,38 @@
+---
+description: UK Finance Compare — assignment scope, stack, and constraints
+alwaysApply: true
+---
+
+# UK Financial Products Comparison Platform
+
+## Stack (do not swap without user request)
+
+- **Backend:** NestJS (Node 20), single Lambda via `@vendia/serverless-express`, entry `backend/src/lambda.ts`
+- **Frontend:** React + Vite + TanStack Query + Recharts
+- **IaC:** AWS SAM (`template.yaml`) — one Lambda, API Gateway proxy, DynamoDB cache TTL, S3/CloudFront for SPA
+- **AI:** Google Gemini (AI Studio), not Bedrock (no free tier)
+- **Live data:** Bank of England IADB (required live) + exchangerate.host; fallback only when upstream fails
+
+## Required API (exact paths)
+
+- `GET /products/{category}` — categories: `mortgages`, `savings`, `exchange`, `rates`
+- `POST /compare` — body: `category`, optional `amount`, `ltv`, `termYears`, `preference`
+- `GET /recommendations?criteria=...&category=...`
+
+## Architecture rules
+
+- **One Lambda** with Nest route handlers — do not add separate Lambdas per endpoint
+- Feature modules must **import** integration modules (`BoeModule`, `ExchangeModule`, `GeminiModule`) that export services
+- Cache via `CacheService` + DynamoDB; local dev: empty `CACHE_TABLE` = no cache
+- Never commit `.env`, `env.json`, or API keys
+
+## Local dev
+
+- API: `cd backend && npm run start:dev` (`.env` with `GEMINI_API_KEY`)
+- UI: `cd frontend && npm run dev` — Vite proxies `/api` to backend port in `vite.config.ts`
+
+## Before finishing changes
+
+- Run `npm test` in `backend`
+- Run `npm run build` in `frontend` if UI touched
+- Update `README.md` if deploy/API/env behaviour changes

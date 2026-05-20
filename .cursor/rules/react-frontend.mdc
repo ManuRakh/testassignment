@@ -1,0 +1,13 @@
+---
+description: React dashboard conventions for UK Finance Compare
+globs: frontend/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# React Frontend
+
+- Use **TanStack Query** for `/products` fetch and compare/recommend mutations
+- API client: `frontend/src/api.ts` — base URL from `VITE_API_URL` or `/api` (Vite proxy)
+- Required UI: category tabs, rates table, Recharts trend chart, criteria form, AI markdown panel
+- Match existing dark theme in `index.css`; no new UI libraries without justification in README
+- Educational disclaimer only — not regulated financial advice
